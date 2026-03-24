@@ -17,7 +17,9 @@ export default function SettingsScreen() {
           {user?.name}
         </AppText>
         <AppText color={theme.colors.textSecondary}>{user?.email}</AppText>
-        <AppText color={theme.colors.textSecondary}>Perfil: {user?.role}</AppText>
+        <AppText color={theme.colors.textSecondary}>
+          Perfil: {user?.role}
+        </AppText>
       </AppCard>
 
       <View style={styles.actions}>
@@ -26,7 +28,11 @@ export default function SettingsScreen() {
           title="Voltar para lojas"
           variant="secondary"
         />
-        <AppButton onPress={() => void logout()} title="Sair" variant="danger" />
+        <AppButton
+          onPress={() => void logout()}
+          title="Sair"
+          variant="danger"
+        />
       </View>
     </AppScreen>
   );

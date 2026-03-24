@@ -4,7 +4,7 @@ import { env } from "@/utils/env";
 import { getAccessToken, handleUnauthorized } from "./sessionBridge";
 
 export const apiClient = axios.create({
-  baseURL: env.apiBaseUrl,
+  baseURL: "http://192.168.1.3:3000",
   timeout: 15_000,
 });
 

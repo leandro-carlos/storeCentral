@@ -62,10 +62,6 @@ export default function LoginScreen() {
 
         <AppButton loading={isSubmitting} onPress={submit} title="Entrar" />
 
-        <Link href="/register" style={styles.link}>
-          Criar conta
-        </Link>
-
         <Link href="/contactAdmin" style={styles.secondaryLink}>
           Preciso de ajuda com acesso
         </Link>
