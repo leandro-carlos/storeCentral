@@ -2,12 +2,19 @@ import { instance } from "@/service/instance";
 import { useMutation } from "@tanstack/react-query";
 import Toast from "react-native-toast-message";
 import { router } from "expo-router";
+import { useState } from "react";
 
 export default function useLogin() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
   const handleLogin = useMutation({
-    mutationFn: async (data: { email: string; password: string }) => {
-      const response = await instance.post("/auth/login", data);
-      return response.data;
+    mutationFn: async () => {
+      const response = await instance.post("/auth/login", {
+        email,
+        password,
+      });
+      return response?.data;
     },
     onSuccess: (data) => {
       console.log(data);
@@ -26,5 +33,17 @@ export default function useLogin() {
     },
   });
 
-  return { handleLogin };
+  const handleGoToForgotPassword = () => {
+    // @ts-ignore
+    router.navigate("/(auth)/contactAdmin");
+  };
+
+  return {
+    email,
+    password,
+    setEmail,
+    setPassword,
+    handleLogin,
+    handleGoToForgotPassword,
+  };
 }

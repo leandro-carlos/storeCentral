@@ -1,13 +1,22 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Screen } from "@/library";
+import useStores from "@/viewControllers/useStores";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 
 export default function StoresScreen() {
+  const { handleGetAllStores } = useStores();
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Lojas</Text>
-      <Text style={styles.description}>
-        Placeholder para a listagem ou gestao de lojas.
-      </Text>
-    </View>
+    <Screen>
+      <FlatList
+        data={handleGetAllStores.data?.data.items}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View style={styles.container}>
+            <Text style={styles.title}>{item.name}</Text>
+            <Text style={styles.description}>{item.address}</Text>
+          </View>
+        )}
+      />
+    </Screen>
   );
 }
 
