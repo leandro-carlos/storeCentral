@@ -1,52 +1,100 @@
-import { Button, Input, Screen, Text } from "@/library";
-import useLogin from "@/viewControllers/useLogin";
-import { Pressable, View } from "react-native";
+import { Link } from "expo-router";
+import { Controller } from "react-hook-form";
+import { StyleSheet, View } from "react-native";
+import { AppButton } from "@/components/AppButton";
+import { AppInput } from "@/components/AppInput";
+import { AppScreen } from "@/components/AppScreen";
+import { AppText } from "@/components/AppText";
+import { FormErrorBanner } from "@/components/FormErrorBanner";
+import { useLoginForm } from "@/hooks/useLoginForm";
+import { theme } from "@/theme";
 
-export default function Login() {
-  const {
-    email,
-    password,
-    setEmail,
-    setPassword,
-    handleLogin,
-    handleGoToForgotPassword,
-  } = useLogin();
+export default function LoginScreen() {
+  const { form, submit, isSubmitting } = useLoginForm();
 
   return (
-    <Screen>
-      <Text variant="title" weight="bold">
-        Entrar
-      </Text>
-      <Text variant="caption">Acesse sua conta.</Text>
-
-      <View>
-        <Input
-          placeholder="E-mail"
-          autoCapitalize="none"
-          keyboardType="email-address"
-          value={email}
-          onChangeText={setEmail}
-        />
-
-        <Input
-          placeholder="Senha"
-          secureTextEntry
-          value={password}
-          onChangeText={setPassword}
-        />
-
-        <Pressable onPress={handleGoToForgotPassword}>
-          <Text variant="caption" weight="medium">
-            Esqueci minha senha
-          </Text>
-        </Pressable>
-
-        <Button
-          loading={handleLogin?.isPending}
-          title="Entrar"
-          onPress={() => handleLogin()}
-        />
+    <AppScreen scroll={false} style={styles.container}>
+      <View style={styles.hero}>
+        <AppText variant="title" weight="bold">
+          Store Central
+        </AppText>
+        <AppText color={theme.colors.textSecondary}>
+          Entre para gerenciar lojas fisicas e seus produtos em um unico fluxo.
+        </AppText>
       </View>
-    </Screen>
+
+      <View style={styles.form}>
+        <FormErrorBanner message={form.formState.errors.root?.message} />
+
+        <Controller
+          control={form.control}
+          name="email"
+          render={({ field, fieldState }) => (
+            <AppInput
+              autoCapitalize="none"
+              autoCorrect={false}
+              error={fieldState.error?.message}
+              keyboardType="email-address"
+              label="E-mail"
+              onBlur={field.onBlur}
+              onChangeText={field.onChange}
+              placeholder="joao@email.com"
+              value={field.value}
+            />
+          )}
+        />
+
+        <Controller
+          control={form.control}
+          name="password"
+          render={({ field, fieldState }) => (
+            <AppInput
+              error={fieldState.error?.message}
+              label="Senha"
+              onBlur={field.onBlur}
+              onChangeText={field.onChange}
+              placeholder="Sua senha"
+              secureTextEntry
+              value={field.value}
+            />
+          )}
+        />
+
+        <AppButton loading={isSubmitting} onPress={submit} title="Entrar" />
+
+        <Link href="/register" style={styles.link}>
+          Criar conta
+        </Link>
+
+        <Link href="/contactAdmin" style={styles.secondaryLink}>
+          Preciso de ajuda com acesso
+        </Link>
+      </View>
+    </AppScreen>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    justifyContent: "center",
+    gap: theme.spacing.xxl,
+  },
+  hero: {
+    gap: theme.spacing.md,
+  },
+  form: {
+    gap: theme.spacing.lg,
+  },
+  link: {
+    textAlign: "center",
+    color: theme.colors.primary,
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  secondaryLink: {
+    textAlign: "center",
+    color: theme.colors.textSecondary,
+    fontSize: 14,
+    fontWeight: "500",
+  },
+});

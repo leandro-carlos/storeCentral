@@ -1,43 +1,96 @@
 import { Link } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { Controller } from "react-hook-form";
+import { StyleSheet, View } from "react-native";
+import { AppButton } from "@/components/AppButton";
+import { AppInput } from "@/components/AppInput";
+import { AppScreen } from "@/components/AppScreen";
+import { AppText } from "@/components/AppText";
+import { FormErrorBanner } from "@/components/FormErrorBanner";
+import { useRegisterForm } from "@/hooks/useRegisterForm";
+import { theme } from "@/theme";
 
 export default function RegisterScreen() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Cadastro</Text>
-      <Text style={styles.description}>
-        Placeholder de registro para validar a navegacao antes da autenticacao real.
-      </Text>
+  const { form, submit, isSubmitting } = useRegisterForm();
 
-      <Link href="/login" style={styles.link}>
-        Voltar para login
-      </Link>
-    </View>
+  return (
+    <AppScreen canGoBack scroll={false} style={styles.container} title="Criar conta">
+      <AppText color={theme.colors.textSecondary}>
+        Cadastre-se para acessar o fluxo autenticado de lojas e produtos.
+      </AppText>
+
+      <View style={styles.form}>
+        <FormErrorBanner message={form.formState.errors.root?.message} />
+
+        <Controller
+          control={form.control}
+          name="name"
+          render={({ field, fieldState }) => (
+            <AppInput
+              error={fieldState.error?.message}
+              label="Nome"
+              onBlur={field.onBlur}
+              onChangeText={field.onChange}
+              placeholder="Joao Silva"
+              value={field.value}
+            />
+          )}
+        />
+
+        <Controller
+          control={form.control}
+          name="email"
+          render={({ field, fieldState }) => (
+            <AppInput
+              autoCapitalize="none"
+              autoCorrect={false}
+              error={fieldState.error?.message}
+              keyboardType="email-address"
+              label="E-mail"
+              onBlur={field.onBlur}
+              onChangeText={field.onChange}
+              placeholder="joao@email.com"
+              value={field.value}
+            />
+          )}
+        />
+
+        <Controller
+          control={form.control}
+          name="password"
+          render={({ field, fieldState }) => (
+            <AppInput
+              error={fieldState.error?.message}
+              label="Senha"
+              onBlur={field.onBlur}
+              onChangeText={field.onChange}
+              placeholder="Senha@123"
+              secureTextEntry
+              value={field.value}
+            />
+          )}
+        />
+
+        <AppButton loading={isSubmitting} onPress={submit} title="Cadastrar" />
+
+        <Link href="/login" style={styles.link}>
+          Ja tenho conta
+        </Link>
+      </View>
+    </AppScreen>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     justifyContent: "center",
-    paddingHorizontal: 24,
-    backgroundColor: "#fffaf2",
   },
-  title: {
-    marginBottom: 12,
-    fontSize: 30,
-    fontWeight: "700",
-    color: "#1f1f1f",
-  },
-  description: {
-    marginBottom: 24,
-    fontSize: 16,
-    lineHeight: 24,
-    color: "#5d554f",
+  form: {
+    gap: theme.spacing.lg,
   },
   link: {
+    textAlign: "center",
+    color: theme.colors.primary,
     fontSize: 16,
     fontWeight: "600",
-    color: "#264653",
   },
 });

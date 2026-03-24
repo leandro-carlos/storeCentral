@@ -1,42 +1,53 @@
 export const theme = {
   colors: {
-    // 🔹 Brand Core (Base: #2596BE)
-    primary: "#2596BE",
-    primaryHover: "#1F7FA2",
-    primaryActive: "#176682",
-
-    primaryLight: "#E6F4F8",
-    primarySoft: "#CDEAF3",
-
-    // 🔷 Secondary alinhado ao azul base
-    secondary: "#1E5F7A",
-    secondaryHover: "#184E64",
-    secondaryActive: "#123C4D",
-
-    // 🏢 Estrutura
+    primary: "#1B6C85",
+    primaryHover: "#176076",
+    primaryActive: "#145367",
+    primaryPressed: "#145367",
+    secondary: "#D97706",
     background: "#F4F7F9",
     surface: "#FFFFFF",
-    surfaceAlt: "#EDF2F5",
-
-    border: "#D6E2E8",
-    divider: "#C2D3DA",
-
-    // 🖋 Tipografia (contraste melhorado)
-    textPrimary: "#0F172A", // mais profundo
-    textSecondary: "#334155",
-    textDisabled: "#94A3B8",
-
-    textOnPrimary: "#FFFFFF", // texto em botões primary
+    surfaceMuted: "#EAF0F3",
+    surfaceAlt: "#EAF0F3",
+    border: "#D1DCE2",
+    divider: "#D1DCE2",
+    textPrimary: "#102433",
+    textSecondary: "#4E6472",
+    textMuted: "#7C919E",
+    textDisabled: "#9AA9B3",
+    textOnPrimary: "#FFFFFF",
     textOnDark: "#FFFFFF",
-
-    // 💰 Estados alinhados à paleta fria
-    success: "#16A34A",
-    warning: "#F59E0B",
-    error: "#DC2626",
-    info: "#2563EB",
-
-    // 🔲 Sólidos
+    success: "#15803D",
+    error: "#C2410C",
+    warning: "#D97706",
+    info: "#1D4ED8",
     white: "#FFFFFF",
     black: "#000000",
+    overlay: "rgba(16, 36, 51, 0.08)",
+  },
+  spacing: {
+    xs: 4,
+    sm: 8,
+    md: 12,
+    lg: 16,
+    xl: 20,
+    xxl: 24,
+  },
+  radii: {
+    sm: 10,
+    md: 14,
+    lg: 18,
+    pill: 999,
+  },
+  shadows: {
+    card: {
+      shadowColor: "#102433",
+      shadowOpacity: 0.08,
+      shadowRadius: 16,
+      shadowOffset: { width: 0, height: 8 },
+      elevation: 3,
+    },
   },
 };
+
+export type AppTheme = typeof theme;
