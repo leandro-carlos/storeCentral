@@ -40,17 +40,16 @@ yarn web
 ## Como testar o fluxo
 
 1. Abra o app sem token salvo: ele entra no fluxo publico.
-2. Cadastre um usuario em `Cadastro`.
-3. Faça login com email e senha.
-4. Valide a listagem de lojas, busca por nome e filtro por endereco.
-5. Crie, edite e exclua lojas.
-6. Entre em uma loja e valide a listagem de produtos.
-7. Crie, edite e exclua produtos.
-8. Verifique o campo de preco:
+2. Faça login com email e senha.
+3. Valide a listagem de lojas, busca por nome e filtro por endereco.
+4. Crie, edite e exclua lojas.
+5. Entre em uma loja e valide a listagem de produtos.
+6. Crie, edite e exclua produtos.
+7. Verifique o campo de preco:
    - o input aceita digitacao amigavel em reais
    - a API recebe `priceInCents`
    - a listagem exibe o valor formatado em BRL
-9. Faça logout e confirme a limpeza da sessao.
+8. Faça logout e confirme a limpeza da sessao.
 
 ## Decisoes tecnicas
 
@@ -67,11 +66,3 @@ yarn web
 ```bash
 yarn typecheck
 ```
-
-## Melhorias futuras
-
-- Debounce de filtros e busca.
-- Testes automatizados de interface e servicos.
-- Refresh token quando o backend suportar.
-- Melhorias de acessibilidade e internacionalizacao.
-- Estados de skeleton e pull-to-refresh nas listas.
