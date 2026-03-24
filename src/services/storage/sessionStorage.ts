@@ -1,8 +1,8 @@
 import * as SecureStore from "expo-secure-store";
 import type { AuthSession } from "@/types/auth";
 
-const SESSION_TOKEN_KEY = "store-central:token";
-const SESSION_USER_KEY = "store-central:user";
+const SESSION_TOKEN_KEY = "store-central_token";
+const SESSION_USER_KEY = "store-central_user";
 
 export async function persistSession(session: AuthSession) {
   await Promise.all([

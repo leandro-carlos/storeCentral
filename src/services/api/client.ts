@@ -1,7 +1,7 @@
 import axios from "axios";
 import { router } from "expo-router";
 import { env } from "@/utils/env";
-import { useAuthStore } from "@/store/authStore";
+import { getAccessToken, handleUnauthorized } from "./sessionBridge";
 
 export const apiClient = axios.create({
   baseURL: env.apiBaseUrl,
@@ -9,7 +9,7 @@ export const apiClient = axios.create({
 });
 
 apiClient.interceptors.request.use((config) => {
-  const token = useAuthStore.getState().token;
+  const token = getAccessToken();
 
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
@@ -22,7 +22,7 @@ apiClient.interceptors.response.use(
   (response) => response,
   async (error) => {
     if (error.response?.status === 401) {
-      await useAuthStore.getState().clearSession();
+      await handleUnauthorized();
       router.replace("/login");
     }
 

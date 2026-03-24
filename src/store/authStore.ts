@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import type { AuthSession, AuthUser } from "@/types/auth";
 import { authService } from "@/services/api/authService";
+import { registerSessionBridge } from "@/services/api/sessionBridge";
 import {
   clearSessionStorage,
   persistSession,
@@ -70,3 +71,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     });
   },
 }));
+
+registerSessionBridge({
+  getToken: () => useAuthStore.getState().token,
+  onUnauthorized: () => useAuthStore.getState().clearSession(),
+});
